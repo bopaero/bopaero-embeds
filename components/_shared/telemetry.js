@@ -29,11 +29,23 @@
   var seenScroll = {};
   var sent = false;
 
+  /* Automated browsers (crawlers, previewers, headless test drivers - ours
+     included) are counted separately so they do not dilute the visit rates.
+     Only self-declared automation is caught: navigator.webdriver or a known
+     crawler user agent. A bot built to pass as a browser still counts as a visit. */
+  var AUTOMATED = false;
+  try {
+    AUTOMATED = navigator.webdriver === true ||
+      /headlesschrome|googlebot|bingbot|yandexbot|duckduckbot|baiduspider|applebot|ahrefsbot|semrushbot|petalbot|bytespider|gptbot|claudebot|facebookexternalhit|crawler|spider|lighthouse|phantomjs/i
+        .test(navigator.userAgent || '');
+  } catch (e) {}
   function ctx() {
-    return {
+    var c = {
       path: location.pathname,
       view: window.innerWidth <= 900 ? 'phone' : 'desktop'
     };
+    if (AUTOMATED) c.bot = 1;
+    return c;
   }
   function push(type, data) {
     if (events.length >= 200) return;         // bound the payload, always

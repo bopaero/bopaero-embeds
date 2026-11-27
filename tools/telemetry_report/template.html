@@ -198,7 +198,7 @@
         <li>“Calculations” counts settled entries, not people. One visitor trying three hour figures counts as three.</li>
         <li>“Form” counts visits where the enquiry form came into view, not forms sent. Sent forms and calculator sign-ups are in LeadConnector.</li>
         <li>Since 16 Oct, calculator results show only after a short contact form. Calculations are still counted while results are locked.</li>
-        <li>A handful of visits are our own checks of the live pages after releases.</li>
+        <li>Automated browsers that identify themselves are counted separately from 27 Nov 2026, our own release checks included. Bots built to pass as a browser still count as visits.</li>
         <li>The data has no dates per visit, so each period is a single total.</li>
       </ul>
     </div>
@@ -289,7 +289,8 @@
                 : [fmt(leadClicks), 'clicks into the results form', 'fields of the form that unlocks results'];
     })(),
     [fmt(sum(cur, CALC, 'calc_run_overcap')), 'over the hours cap', 'asked for more hours than the shares allow'],
-    [fmt(sum(cur, CALC, 'jump_cta')), '“See your cost” taps', 'the floating phone button']
+    [fmt(sum(cur, CALC, 'jump_cta')), '“See your cost” taps', 'the floating phone button'],
+    [fmt(sum(cur, CALC, 'bot_visits')), 'automated visits set aside', 'crawlers and test browsers, counted since 27 Nov 2026 and left out of every figure here']
   ];
   document.getElementById('activity').innerHTML = ACT.map(function(a){
     return '<div><span class="v">' + a[0] + '</span>' + a[1] + (a[2] ? '<small>' + a[2] + '</small>' : '') + '</div>';

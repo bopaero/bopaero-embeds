@@ -32,6 +32,7 @@ for (const view of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'phon
   await b.sleep(1900);   // calc_run settles after 1.5s
   const nEv = (name) => b.eval(`(window.__bopTelemetry.dump()||{events:[]}).events.filter(function(e){return e.t===${JSON.stringify(name)}}).length`);
   is('telemetry: gate_blocked once', await nEv('gate_blocked'), 1);
+  is('telemetry: headless Chrome flagged as automated', await b.eval(`window.__bopTelemetry.dump().ctx.bot`), 1);
   await b.screenshot(`${OUT}/lead-gate-${view.name}-1-locked.png`, `${R} .calculator`);
 
   // required fields

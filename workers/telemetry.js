@@ -41,6 +41,9 @@ function clean(payload) {
   const path = String(ctx.path || '/').slice(0, 120);
   const view = ctx.view === 'phone' ? 'phone' : 'desktop';
   const events = Array.isArray(payload.events) ? payload.events.slice(0, MAX_EVENTS) : [];
+  // An automated browser (flagged by the collector) is tallied on its own and
+  // nothing else it sent is kept, so it cannot dilute the visit-based rates.
+  if (ctx.bot === 1) return { path, view, metrics: new Map([['bot_visits', 1]]), bins: new Map(), controls: new Map() };
 
   const metrics = new Map([['visits', 1]]);
   const bins = new Map();

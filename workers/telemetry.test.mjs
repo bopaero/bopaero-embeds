@@ -24,6 +24,11 @@ is('control tallied', real.controls.get('#calculate-cost'), 2);
 is('calc_run recorded', real.metrics.get('calc_run'), 1);
 is('overCap not set when false', real.metrics.get('calc_run_overcap'), undefined);
 const gate = clean({ ctx:{ path:'/x', view:'phone' }, events:[ {t:'gate_blocked'}, {t:'gate_sent'}, {t:'gate_returning'} ]});
+const bot = clean({ ctx:{ path:'/x', view:'desktop', bot:1 }, events:[ {t:'scroll',d:{pct:25}}, {t:'click',d:{x:1,y:1,el:'a'}}, {t:'calc_run',d:{}} ]});
+is('bot: counted as bot_visits only', [...bot.metrics.entries()], [['bot_visits',1]]);
+is('bot: no clicks or controls kept', [bot.bins.size, bot.controls.size], [0, 0]);
+const notbot = clean({ ctx:{ path:'/x', bot:'1' }, events:[] });
+is('bot flag must be exactly 1', notbot.metrics.get('visits'), 1);
 is('results-form events stored', ['gate_blocked','gate_sent','gate_returning'].map((k) => gate.metrics.get(k)), [1,1,1]);
 
 // hostile / malformed
