@@ -1,0 +1,357 @@
+<title>Program Page Engagement</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one reading column; findings first, then funnel, per-page tables, heatmap. Same format as the agreed sample. */
+  :root{
+    --orange:#FF6700; --orange-soft:rgba(255,103,0,.14); --navy:#003767; --ink:#282D30;
+    --paper:#F5F6F8; --surface:#FFFFFF; --line:#DFE3E9; --muted:#5E6878; --warn:#A8620B;
+    --good:#2E7D4F; --grid:#E8EBF0;
+    --display:"Archivo Black","Arial Black",system-ui,sans-serif;
+    --body:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#12171C; --surface:#182026; --line:#2A343D; --ink:#E7EDF3; --muted:#93A1B0;
+      --grid:#232D36; --navy:#7FB2E5; --warn:#E0A155; --good:#6CC793;
+      --orange-soft:rgba(255,103,0,.20); color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#12171C; --surface:#182026; --line:#2A343D; --ink:#E7EDF3; --muted:#93A1B0;
+    --grid:#232D36; --navy:#7FB2E5; --warn:#E0A155; --good:#6CC793;
+    --orange-soft:rgba(255,103,0,.20); color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:32px 64px}
+  h1,h2,h3{font-family:var(--display); font-weight:400; letter-spacing:-.02em; text-wrap:balance; margin:0}
+  h1{font-size:clamp(26px,4.4vw,38px); line-height:1.1}
+  h2{font-size:19px; margin-bottom:4px}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 6px}
+  .sub{color:var(--muted); margin:6px 0 0; max-width:68ch}
+  .num{font-family:var(--mono); font-variant-numeric:tabular-nums}
+  header.head{display:flex; flex-wrap:wrap; gap:16px 24px; align-items:flex-end; justify-content:space-between}
+  .range{font-family:var(--mono); font-size:13px; color:var(--muted); margin:0; text-align:right}
+  .range small{display:block; font-size:11.5px}
+  section{margin-top:40px}
+  .sectionhead{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:14px}
+  .sectionhead > div{min-width:0}
+
+  .findings{margin-top:24px; background:var(--surface); border:1px solid var(--line); border-radius:8px}
+  .finding{display:grid; grid-template-columns:110px 1fr; gap:16px; padding:14px 18px; border-bottom:1px solid var(--line); align-items:baseline}
+  .finding:last-child{border-bottom:0}
+  .finding .big{font-family:var(--mono); font-size:22px; font-variant-numeric:tabular-nums; color:var(--orange); white-space:nowrap}
+  .finding p{margin:0; min-width:0}
+  .finding p b{font-weight:600}
+
+  .funnel{display:flex; flex-direction:column}
+  .step{display:grid; grid-template-columns:minmax(150px,1.1fr) 3fr minmax(108px,auto); gap:14px; align-items:center; padding:11px 0; border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .step .label{font-weight:500}
+  .step .label small{display:block; color:var(--muted); font-weight:400; font-size:12.5px}
+  .bar{height:12px; background:var(--grid); border-radius:2px; overflow:hidden; position:relative}
+  .bar span{display:block; height:100%; background:var(--navy); border-radius:2px}
+  .bar i{position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--ink); opacity:.55}
+  .step.key .bar span{background:var(--orange)}
+  .figs{text-align:right; white-space:nowrap}
+  .figs .v{font-family:var(--mono); font-size:17px; font-variant-numeric:tabular-nums}
+  .figs .p{font-family:var(--mono); font-size:12px; color:var(--muted); display:block}
+  .barnote{font-size:12.5px; color:var(--muted); margin:8px 0 0}
+  .barnote i{display:inline-block; width:2px; height:11px; background:var(--ink); opacity:.55; vertical-align:-1px; margin-right:6px}
+
+  .activity{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-top:18px}
+  .activity div{background:var(--surface); padding:12px 14px}
+  .activity .v{font-family:var(--mono); font-size:20px; font-variant-numeric:tabular-nums; display:block}
+  .activity small{color:var(--muted); font-size:12.5px; line-height:1.4; display:block}
+
+  table{width:100%; border-collapse:collapse; font-size:14px}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line)}
+  th{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:500; white-space:nowrap}
+  th.n,td.n{text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums}
+  td.n small{color:var(--muted); display:block; font-size:11.5px}
+  .scrollcell{position:relative; min-width:56px}
+  .scrollcell i{position:absolute; inset:3px; background:var(--orange); opacity:var(--o,0); border-radius:2px}
+  .scrollcell span{position:relative}
+  .tablewrap{overflow-x:auto}
+  .flag{display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; padding:1px 6px; border-radius:999px; border:1px solid var(--warn); color:var(--warn); margin-left:6px; vertical-align:1px}
+
+  .controls{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+  select{appearance:none; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); font:13px var(--body); padding:7px 30px 7px 14px; max-width:100%;
+         background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+         background-position:calc(100% - 16px) 52%, calc(100% - 11px) 52%; background-size:5px 5px; background-repeat:no-repeat}
+  select:focus-visible{outline:2px solid var(--navy); outline-offset:1px}
+  .seg{display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--surface); font:13px var(--body)}
+  .seg button{appearance:none; border:0; background:transparent; color:var(--muted); font:inherit; font-weight:500; padding:7px 14px; cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--orange); color:#fff}
+  .seg button:focus-visible{outline:2px solid var(--navy); outline-offset:-2px}
+  .heatgrid{display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:28px; align-items:start; margin-top:14px}
+  .pagebox{position:relative; background:var(--surface); border:1px solid var(--line); border-radius:8px; overflow:hidden; aspect-ratio:1/2; max-width:100%}
+  .pagebox canvas{position:absolute; inset:0; width:100%; height:100%}
+  .mark{position:absolute; left:0; right:0; border-top:1px dashed var(--line); font-family:var(--mono); font-size:10px; color:var(--muted); padding:1px 6px; pointer-events:none}
+  .legend{display:flex; align-items:center; gap:8px; margin-top:10px; font-size:12px; color:var(--muted); flex-wrap:wrap}
+  .ramp{height:8px; width:120px; border-radius:2px; background:linear-gradient(90deg, rgba(255,103,0,.12), rgba(255,103,0,1))}
+  .clicknote{font-size:13px; color:var(--muted); margin:10px 0 0}
+  .clicknote.warn{color:var(--warn)}
+  .side{min-width:0}
+  .side h3{font-size:14px; font-family:var(--body); font-weight:600; margin-bottom:8px}
+  .side td:first-child{font-family:var(--mono); font-size:12.5px; word-break:break-word}
+
+  .foot{margin-top:48px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:13.5px}
+  .foot h3{font-size:12px; font-family:var(--mono); letter-spacing:.12em; text-transform:uppercase; margin-bottom:8px; color:var(--muted)}
+  .cols{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .foot ul{margin:0; padding-left:18px}
+  .foot li{margin:4px 0}
+  @media (max-width:760px){
+    .step{grid-template-columns:1fr auto}
+    .step .bar{grid-column:1 / -1; order:3}
+    .heatgrid{grid-template-columns:1fr}
+    .cols{grid-template-columns:1fr}
+    .finding{grid-template-columns:1fr; gap:2px}
+    .range{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div>
+      <p class="eyebrow">bop Aero · embeds telemetry · monthly</p>
+      <h1>Program Page Engagement</h1>
+      <p class="sub">How far visitors scroll on the program pages, how much they use the cost calculator, how many reach the enquiry form, and where they click.</p>
+    </div>
+    <p class="range">__RANGE__<small>compared with __PREVRANGE__</small></p>
+  </header>
+
+  <div class="findings">__FINDINGS__</div>
+
+  <section>
+    <div class="sectionhead"><div>
+      <h2>How far visitors get</h2>
+      <p class="sub">All six calculator pages combined. Each step counts visits that got at least that far.</p>
+    </div></div>
+    <div class="funnel" id="funnel"></div>
+    <p class="barnote"><i></i>marks the same step in the previous period</p>
+    <div class="activity" id="activity"></div>
+  </section>
+
+  <section>
+    <div class="sectionhead"><div>
+      <h2>Pilot, non-pilot and business pages</h2>
+      <p class="sub">Share of visits reaching each quarter of the page and the enquiry form, and calculator use per visit. Small figures under the calculator column are the previous period.</p>
+    </div></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Page</th><th class="n">Visits</th><th class="n">Phone</th><th class="n">25%</th><th class="n">50%</th><th class="n">75%</th><th class="n">100%</th><th class="n">Form</th><th class="n">Calcs / 10 visits</th></tr></thead>
+      <tbody id="calcbody"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="sectionhead"><div>
+      <h2>Other measured pages</h2>
+      <p class="sub">Pages that carry a map, lease-rate or news embed. /internal-login is left out because it is staff traffic.</p>
+    </div></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Page</th><th class="n">Visits</th><th class="n">Phone</th><th class="n">25%</th><th class="n">50%</th><th class="n">75%</th><th class="n">100%</th><th class="n">Form</th></tr></thead>
+      <tbody id="otherbody"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="sectionhead">
+      <div>
+        <h2>Where they clicked</h2>
+        <p class="sub">Clicks binned to a 20 × 40 grid of the whole page, top to bottom. Warmer cells had more clicks. Dashed lines mark the scroll milestones.</p>
+      </div>
+      <div class="controls">
+        <label for="pagesel" class="eyebrow" style="margin:0">Page</label>
+        <select id="pagesel"></select>
+        <div class="seg" id="viewsel" role="group" aria-label="Screen size">
+          <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" data-view="phone" aria-pressed="false">Phone</button>
+        </div>
+      </div>
+    </div>
+    <div class="heatgrid">
+      <div>
+        <div class="pagebox" id="pagebox"><canvas id="heat" width="400" height="800" aria-label="Click density heatmap"></canvas></div>
+        <div class="legend"><span>fewer clicks</span><span class="ramp"></span><span>more</span></div>
+        <p class="clicknote" id="clicknote"></p>
+      </div>
+      <div class="side">
+        <h3>Most-clicked controls on this page</h3>
+        <table><thead><tr><th>Control</th><th class="n">Clicks</th></tr></thead><tbody id="controls"></tbody></table>
+        <p class="clicknote">Squarespace layout ids are grouped as “other page element”. <span class="num">#bop-lead-…</span> are the fields of the contact form that unlocks calculator results.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot"><div class="cols">
+    <div>
+      <h3>Read these numbers with care</h3>
+      <ul>
+        <li>Only pages carrying one of our embeds are measured. The home page and other plain Squarespace pages are not.</li>
+        <li>“Calculations” counts settled entries, not people. One visitor trying three hour figures counts as three.</li>
+        <li>“Form” counts visits where the enquiry form came into view, not forms sent. Sent forms and calculator sign-ups are in LeadConnector.</li>
+        <li>Since 16 Oct, calculator results show only after a short contact form. Calculations are still counted while results are locked.</li>
+        <li>A handful of visits are our own checks of the live pages after releases.</li>
+        <li>The data has no dates per visit, so each period is a single total.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What this records</h3>
+      <ul>
+        <li>Scroll milestones at 25, 50, 75 and 100%</li>
+        <li>Whether the enquiry form came into view</li>
+        <li>Click position, binned to a 20 × 40 grid</li>
+        <li>Which named control was clicked</li>
+        <li>Calculator milestones</li>
+        <li>Page path, and phone vs desktop</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What it never records</h3>
+      <ul>
+        <li>No cookies and no visitor or session ID</li>
+        <li>No session replay</li>
+        <li>No form values or keystrokes</li>
+        <li>No exact pointer coordinates</li>
+        <li>Two visits are indistinguishable in the data</li>
+      </ul>
+    </div>
+  </div></div>
+</div>
+
+<script>
+(function(){
+  var DATA = __DATA__;
+  var DAYS = __DAYS__;
+  var NAMES = {
+    '/sf50-fractional-ownership-program-pilots':              'SF50 · Pilots',
+    '/sf50-fractional-ownership-program-nonpilots':           'SF50 · Non-pilots',
+    '/sf50-fractional-ownership-program-nonpilots-business':  'SF50 · Business',
+    '/sr22t-fractional-ownership-program-pilots':             'SR22T · Pilots',
+    '/sr22t-fractional-ownership-program-nonpilots-personal': 'SR22T · Non-pilots',
+    '/sr22t-fractional-ownership-program-nonpilots-business': 'SR22T · Business',
+    '/sr22t-leasing-program':         'SR22T · Leasing',
+    '/sf50-locations-with-interest':  'SF50 · Locations map',
+    '/sr22t-locations-with-interest': 'SR22T · Locations map',
+    '/news':                          'News',
+    '/site-calculators':              'Site calculators'
+  };
+  var CALC = Object.keys(NAMES).slice(0, 6);
+  var OTHER = Object.keys(NAMES).slice(6);
+  var fmt = function(n){ return n.toLocaleString('en-US'); };
+  var pct = function(a, b){ return b ? Math.round(a / b * 100) : 0; };
+
+  function get(src, path, name, view){
+    var m = src[path]; if (!m) return 0;
+    if (view) return (m[view] && m[view][name]) || 0;
+    return ((m.phone && m.phone[name]) || 0) + ((m.desktop && m.desktop[name]) || 0);
+  }
+  var cur = function(p, n, v){ return get(DATA.metrics, p, n, v); };
+  var prv = function(p, n, v){ return get(DATA.prev, p, n, v); };
+  function sum(f, paths, name, view){ return paths.reduce(function(s, p){ return s + f(p, name, view); }, 0); }
+
+  /* funnel */
+  var cv = sum(cur, CALC, 'visits'), pv = sum(prv, CALC, 'visits');
+  var FUNNEL = [
+    ['Visited a calculator page', 'six pages combined', 'visits'],
+    ['Scrolled 25%', 'past the opening section', 'scroll_25', true],
+    ['Scrolled 50%', 'halfway down', 'scroll_50'],
+    ['Scrolled 75%', '', 'scroll_75'],
+    ['Reached the bottom', '100% of the page', 'scroll_100'],
+    ['Reached the enquiry form', 'the form came into view', 'form_reached', true]
+  ];
+  document.getElementById('funnel').innerHTML = FUNNEL.map(function(s){
+    var v = sum(cur, CALC, s[2]), p = pct(v, cv);
+    var pp = pct(sum(prv, CALC, s[2]), pv);
+    var tick = (s[2] === 'visits' || (s[2] === 'form_reached' && !sum(prv, CALC, 'form_reached'))) ? '' : '<i style="left:' + pp + '%"></i>';
+    return '<div class="step' + (s[3] ? ' key' : '') + '"><div class="label">' + s[0] + (s[1] ? '<small>' + s[1] + '</small>' : '') + '</div>' +
+      '<div class="bar"><span style="width:' + p + '%"></span>' + tick + '</div>' +
+      '<div class="figs"><span class="v">' + fmt(v) + '</span><span class="p">' + p + '% of visits</span></div></div>';
+  }).join('');
+
+  var leadClicks = 0;
+  Object.keys(DATA.controls).forEach(function(k){
+    DATA.controls[k].forEach(function(r){ if (r[0].indexOf('#bop-lead') === 0) leadClicks += r[1]; });
+  });
+  var ACT = [
+    [fmt(cv), 'calculator-page visits', 'about ' + (cv / DAYS).toFixed(1) + ' a day; previous period ' + (pv / DAYS).toFixed(1)],
+    [fmt(sum(cur, CALC, 'calc_run')), 'calculations run', (sum(cur, CALC, 'calc_run') / cv * 10).toFixed(1) + ' per 10 visits; previous ' + (sum(prv, CALC, 'calc_run') / pv * 10).toFixed(1)],
+    [fmt(leadClicks), 'clicks into the results form', 'fields of the form that unlocks results'],
+    [fmt(sum(cur, CALC, 'calc_run_overcap')), 'over the hours cap', 'asked for more hours than the shares allow'],
+    [fmt(sum(cur, CALC, 'jump_cta')), '“See your cost” taps', 'the floating phone button']
+  ];
+  document.getElementById('activity').innerHTML = ACT.map(function(a){
+    return '<div><span class="v">' + a[0] + '</span>' + a[1] + (a[2] ? '<small>' + a[2] + '</small>' : '') + '</div>';
+  }).join('');
+
+  /* tables */
+  function cells(p){
+    var v = cur(p, 'visits');
+    return [25, 50, 75, 100].map(function(m){
+      var x = pct(cur(p, 'scroll_' + m), v);
+      return '<td class="n scrollcell"><i style="--o:' + (x / 140).toFixed(2) + '"></i><span>' + x + '%</span></td>';
+    }).join('');
+  }
+  function row(p, withCalc){
+    var v = cur(p, 'visits');
+    var flag = v < 30 ? '<span class="flag">small sample</span>' : '';
+    var html = '<td>' + NAMES[p] + flag + '</td><td class="n">' + fmt(v) + '</td><td class="n">' + pct(cur(p, 'visits', 'phone'), v) + '%</td>' + cells(p) +
+               '<td class="n">' + pct(cur(p, 'form_reached'), v) + '%</td>';
+    if (withCalc) {
+      var pvv = prv(p, 'visits');
+      html += '<td class="n">' + (v ? (cur(p, 'calc_run') / v * 10).toFixed(1) : '–') +
+              '<small>' + (pvv ? (prv(p, 'calc_run') / pvv * 10).toFixed(1) : '–') + '</small></td>';
+    }
+    return '<tr>' + html + '</tr>';
+  }
+  document.getElementById('calcbody').innerHTML = CALC.map(function(p){ return row(p, true); }).join('');
+  document.getElementById('otherbody').innerHTML = OTHER.map(function(p){ return row(p, false); }).join('');
+
+  /* heatmap */
+  var GX = 20, GY = 40;
+  var psel = document.getElementById('pagesel');
+  psel.innerHTML = Object.keys(NAMES).map(function(p){ return '<option value="' + p + '">' + NAMES[p] + '</option>'; }).join('');
+  var box = document.getElementById('pagebox');
+  [25, 50, 75].forEach(function(m){
+    var d = document.createElement('div'); d.className = 'mark'; d.style.top = m + '%'; d.textContent = m + '%'; box.appendChild(d);
+  });
+  var canvas = document.getElementById('heat'), ctx = canvas.getContext('2d');
+  var state = { page: CALC[0], view: 'desktop' };
+  function render(){
+    var key = state.page + '|' + state.view;
+    var bins = DATA.bins[key] || [];
+    var total = bins.reduce(function(s, b){ return s + b[2]; }, 0);
+    var max = bins.reduce(function(s, b){ return Math.max(s, b[2]); }, 0);
+    var cw = canvas.width / GX, ch = canvas.height / GY;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    bins.forEach(function(b){
+      var a = 0.12 + 0.88 * Math.sqrt(b[2] / max);
+      ctx.fillStyle = 'rgba(255,103,0,' + a.toFixed(3) + ')';
+      ctx.fillRect(b[0] * cw + 1, b[1] * ch + 1, cw - 2, ch - 2);
+    });
+    var visits = cur(state.page, 'visits', state.view);
+    var note = document.getElementById('clicknote');
+    note.textContent = fmt(total) + ' clicks from ' + fmt(visits) + ' ' + state.view + ' visits' + (total < 30 ? '. Too few clicks to read a pattern.' : '.');
+    note.className = 'clicknote' + (total < 30 ? ' warn' : '');
+    var rows = (DATA.controls[key] || []).slice(0, 10);
+    document.getElementById('controls').innerHTML = rows.length
+      ? rows.map(function(r){ return '<tr><td>' + r[0].replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</td><td class="n">' + r[1] + '</td></tr>'; }).join('')
+      : '<tr><td colspan="2" style="color:var(--muted)">No clicks recorded.</td></tr>';
+  }
+  psel.addEventListener('change', function(){ state.page = psel.value; render(); });
+  var vsel = document.getElementById('viewsel');
+  vsel.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    state.view = b.dataset.view;
+    [].forEach.call(vsel.children, function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    render();
+  });
+  render();
+})();
+</script>
