@@ -145,7 +145,7 @@
 "label": "G2+",
 "sublabel": "Pre-owned \u00b7 4 shares",
 "heading": "Cirrus SF50 G2+ Vision Jet \u2014 Four-Share Later-Generation Pre-Owned Program",
-"programCost": 947350,
+"programCost": 975600,
 "annualProgramFee": 194802,
 "totalShares": 4,
 "availableShares": 4,
