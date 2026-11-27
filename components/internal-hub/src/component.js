@@ -35,7 +35,7 @@ var HUB_ADMIN = { title: 'Admin', links: [
     desc: 'Edit and publish the SR22T costing and bridge aircraft.' },
   { name: 'Aircraft Costing Workbench', url: 'https://bopaero-admin.compilotrc.workers.dev/models/',
     desc: 'Cost out any aircraft under our program model and compare it against another.' },
-  { name: 'Comparison Editor', url: 'https://bopaero-admin.compilotrc.workers.dev/comparison/',
+  { name: 'Aircraft Comparison Editor', url: 'https://bopaero-admin.compilotrc.workers.dev/comparison/',
     desc: 'Aircraft data behind the 6-Seat Comparison.' },
   { name: 'Founder’s Circle Summary', url: 'https://bopaero-admin.compilotrc.workers.dev/founders',
     desc: 'Economic and marketing summary built from both costings.' },
