@@ -23,6 +23,8 @@ is('repeated clicks add up in one bin', real.bins.get('10,15'), 2);
 is('control tallied', real.controls.get('#calculate-cost'), 2);
 is('calc_run recorded', real.metrics.get('calc_run'), 1);
 is('overCap not set when false', real.metrics.get('calc_run_overcap'), undefined);
+const gate = clean({ ctx:{ path:'/x', view:'phone' }, events:[ {t:'gate_blocked'}, {t:'gate_sent'}, {t:'gate_returning'} ]});
+is('results-form events stored', ['gate_blocked','gate_sent','gate_returning'].map((k) => gate.metrics.get(k)), [1,1,1]);
 
 // hostile / malformed
 const bad = clean({ ctx:{ path:'/'.padEnd(500,'x'), view:'<script>' },

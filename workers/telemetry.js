@@ -18,7 +18,8 @@ const RETAIN_DAYS = 90;
 const SCALARS = new Set([
   'visits', 'scroll_25', 'scroll_50', 'scroll_75', 'scroll_100',
   'calc_present', 'calc_opened', 'calc_run', 'calc_run_overcap',
-  'shares_changed', 'jump_cta', 'form_reached'
+  'shares_changed', 'jump_cta', 'form_reached',
+  'gate_blocked', 'gate_sent', 'gate_returning'   // results contact form (2026-11-27)
 ]);
 
 function cors(origin) {

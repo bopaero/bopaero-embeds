@@ -445,6 +445,7 @@ function initCalculator(root, spec) {
      toggle event never fires on load and the images would never wake. */
   /* Milestones, not behaviour tracking: each is a yes/no about whether the
      pricing tool was used, which is the question the reorder was meant to move. */
+  var gateBlockedTracked = false;
   function track(name, data) {
     try { if (window.__bopTelemetry) window.__bopTelemetry.event(name, data); } catch (e) {}
   }
@@ -523,7 +524,14 @@ function initCalculator(root, spec) {
     var runKey = JSON.stringify(run);
     clearTimeout(trackTimer);
     trackTimer = setTimeout(function () {
-      if (runKey !== lastTracked) { lastTracked = runKey; track('calc_run', run); }
+      if (runKey !== lastTracked) {
+        lastTracked = runKey; track('calc_run', run);
+        /* Once per visit: a calculation hit the results contact form. Paired with
+           gate_sent / gate_returning this gives the form's sign-up rate. */
+        if (!gateBlockedTracked && root.classList.contains('lead-locked')) {
+          gateBlockedTracked = true; track('gate_blocked', { aircraft: spec.id });
+        }
+      }
     }, 1500);
   }
 
@@ -656,7 +664,8 @@ function initCalculator(root, spec) {
       title: 'See your results',
       intro: 'Enter your details to see your ' + (spec.id === 'sr22t' ? 'SR22T' : 'SF50') +
              ' ownership costs. You’ll only need to do this once.',
-      onUnlock: function () {
+      onUnlock: function (info) {
+        track(info && info.returning ? 'gate_returning' : 'gate_sent', { aircraft: spec.id });
         root.classList.remove('lead-locked');
         panel.parentNode.removeChild(panel);
         if (yearsEl.value && hoursEl.value) calculate();

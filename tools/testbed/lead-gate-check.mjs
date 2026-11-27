@@ -29,7 +29,9 @@ for (const view of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'phon
   // inputs still usable while locked
   await b.type('#ownership-years', '5');
   await b.type('#hours-per-year', '150');
-  await b.sleep(400);
+  await b.sleep(1900);   // calc_run settles after 1.5s
+  const nEv = (name) => b.eval(`(window.__bopTelemetry.dump()||{events:[]}).events.filter(function(e){return e.t===${JSON.stringify(name)}}).length`);
+  is('telemetry: gate_blocked once', await nEv('gate_blocked'), 1);
   await b.screenshot(`${OUT}/lead-gate-${view.name}-1-locked.png`, `${R} .calculator`);
 
   // required fields
@@ -60,6 +62,7 @@ for (const view of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'phon
   await b.sleep(1200);
   is('unlocked', await b.eval(`document.querySelector('${R} details').classList.contains('lead-locked')`), false);
   is('form removed', await b.eval(`!!document.querySelector('${R} .bop-lead')`), false);
+  is('telemetry: gate_sent once, gate_blocked still once', [await nEv('gate_sent'), await nEv('gate_blocked')], [1, 1]);
   is('result computed', await b.eval(`/\\$[\\d,]+ \\/hr/.test(document.querySelector('#blended-cost-per-hour').innerText)`), true);
   const sent = await (await fetch(BASE + '/mock/leads')).json();
   is('payload sent', (({ name, email, phone, company, program, tool, website }) => ({ name, email, phone, company, program, tool, website }))(sent[sent.length - 1]),
@@ -114,6 +117,7 @@ for (const view of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'phon
   await b.click(`${R} .bop-lead-submit`);
   await b.sleep(1200);
   is('known: unlocked', await b.eval(`document.querySelector('${R} details').classList.contains('lead-locked')`), false);
+  is('telemetry: gate_returning, not gate_sent', [await b.eval(`window.__bopTelemetry.dump().events.filter(function(e){return e.t==='gate_returning'}).length`), await b.eval(`window.__bopTelemetry.dump().events.filter(function(e){return e.t==='gate_sent'}).length`)], [1, 0]);
   const sent = await (await fetch(BASE + '/mock/leads')).json();
   const last = sent[sent.length - 1];
   is('known: sent email only', [last.returning, last.email, last.name, last.tool], [true, 'known@example.com', undefined, 'aircraft-calc']);

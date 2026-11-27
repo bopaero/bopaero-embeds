@@ -283,7 +283,11 @@
   var ACT = [
     [fmt(cv), 'calculator-page visits', 'about ' + (cv / DAYS).toFixed(1) + ' a day; previous period ' + (pv / DAYS).toFixed(1)],
     [fmt(sum(cur, CALC, 'calc_run')), 'calculations run', (sum(cur, CALC, 'calc_run') / cv * 10).toFixed(1) + ' per 10 visits; previous ' + (sum(prv, CALC, 'calc_run') / pv * 10).toFixed(1)],
-    [fmt(leadClicks), 'clicks into the results form', 'fields of the form that unlocks results'],
+    (function(){
+      var gb = sum(cur, CALC, 'gate_blocked'), gs = sum(cur, CALC, 'gate_sent');
+      return gb ? [pct(gs, gb) + '%', 'signed up at the results form', fmt(gs) + ' of ' + fmt(gb) + ' visits that hit the form; ' + fmt(sum(cur, CALC, 'gate_returning')) + ' returning sign-ins']
+                : [fmt(leadClicks), 'clicks into the results form', 'fields of the form that unlocks results'];
+    })(),
     [fmt(sum(cur, CALC, 'calc_run_overcap')), 'over the hours cap', 'asked for more hours than the shares allow'],
     [fmt(sum(cur, CALC, 'jump_cta')), '“See your cost” taps', 'the floating phone button']
   ];
