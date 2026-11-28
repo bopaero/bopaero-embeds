@@ -240,9 +240,9 @@
     var HUB_ADMIN = { title: 'Admin', links: [
       { name: 'Admin Home', url: 'https://bopaero-admin.compilotrc.workers.dev/',
         desc: 'Index of every editor and internal report.' },
-      { name: 'SF50 Costing Editor', url: 'https://bopaero-admin.compilotrc.workers.dev/sf50/',
+      { name: 'SF50 Aircraft Costing Sheet', url: 'https://bopaero-admin.compilotrc.workers.dev/sf50/',
         desc: 'Edit and publish the SF50 program costing.' },
-      { name: 'SR22T Costing Editor', url: 'https://bopaero-admin.compilotrc.workers.dev/sr22t/',
+      { name: 'SR22T Aircraft Costing Sheet', url: 'https://bopaero-admin.compilotrc.workers.dev/sr22t/',
         desc: 'Edit and publish the SR22T costing and bridge aircraft.' },
       { name: 'Aircraft Costing Workbench', url: 'https://bopaero-admin.compilotrc.workers.dev/models/',
         desc: 'Cost out any aircraft under our program model and compare it against another.' },
