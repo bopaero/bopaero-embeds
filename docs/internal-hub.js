@@ -219,7 +219,7 @@
     var HUB_GROUPS = [
       { title: 'Program Sites', links: [
         { name: 'Program Documents', url: 'https://programs.bopaero.com/',
-          desc: 'Cross-program hub: SF50 and SR22T documents, the 6-Seat Comparison, Founder’s Circle and planning.' },
+          desc: 'Cross-program hub: SF50 and SR22T documents, the Pre-Owned vs. Shared Ownership Comparison, Founder’s Circle and planning.' },
         { name: 'SF50 Vision Jet Program', url: 'https://sf50program.bopaero.com/',
           desc: 'SF50 ownership program options, current costing and the printable PDF.' },
         { name: 'SR22T Program', url: 'https://sr22tprogram.bopaero.com/',
@@ -247,11 +247,11 @@
       { name: 'Aircraft Costing Workbench', url: 'https://bopaero-admin.compilotrc.workers.dev/models/',
         desc: 'Cost out any aircraft under our program model and compare it against another.' },
       { name: 'Aircraft Comparison Editor', url: 'https://bopaero-admin.compilotrc.workers.dev/comparison/',
-        desc: 'Aircraft data behind the 6-Seat Comparison.' },
+        desc: 'Aircraft data behind the Pre-Owned vs. Shared Ownership Comparison.' },
       { name: 'Founder’s Circle Summary', url: 'https://bopaero-admin.compilotrc.workers.dev/founders',
         desc: 'Economic and marketing summary built from both costings.' },
-      { name: 'Planning Guide', url: 'https://bopaero-admin.compilotrc.workers.dev/planning',
-        desc: 'Aircraft cost comparison planning guide.' }
+      { name: 'Program Planning Guide', url: 'https://bopaero-admin.compilotrc.workers.dev/planning',
+        desc: 'Candidate aircraft for the next program, management fees and custom partnerships.' }
     ] };
     var ADMIN_KEY = 'bopaero-internal-hub-admin';
     var ADMIN_SIGNIN = 'https://bopaero-admin.compilotrc.workers.dev/hub-admin';
