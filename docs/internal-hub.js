@@ -251,7 +251,9 @@
       { name: 'Founder’s Circle Summary', url: 'https://bopaero-admin.compilotrc.workers.dev/founders',
         desc: 'Economic and marketing summary built from both costings.' },
       { name: 'Program Planning Guide', url: 'https://bopaero-admin.compilotrc.workers.dev/planning',
-        desc: 'Candidate aircraft for the next program, management fees and custom partnerships.' }
+        desc: 'Candidate aircraft for the next program, management fees and custom partnerships.' },
+      { name: 'Customer scenario', url: 'https://bopaero-admin.compilotrc.workers.dev/scenario',
+        desc: 'A customer\'s seats, budget and partners: every aircraft that fits, priced both ways, PDF to send.' }
     ] };
     var ADMIN_KEY = 'bopaero-internal-hub-admin';
     var ADMIN_SIGNIN = 'https://bopaero-admin.compilotrc.workers.dev/hub-admin';
