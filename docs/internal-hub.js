@@ -246,7 +246,7 @@
       { name: 'SR22T Aircraft Costing Sheet', url: 'https://bopaero-admin.compilotrc.workers.dev/sr22t/',
         desc: 'Edit and publish the SR22T costing and bridge aircraft.' },
       { name: 'Customer scenario', url: 'https://bopaero-admin.compilotrc.workers.dev/scenario',
-        desc: 'A customer\'s seats, budget and partners: every aircraft that fits, priced both ways, PDF to send.' },
+        desc: 'Internal: work out a customer\'s options (seats, budget, partners), priced both ways.' },
       { name: 'Pre-Owned vs. Shared Ownership Comparison', url: 'https://programs.bopaero.com/comparison.html',
         desc: 'The standard prospect comparison (page and PDF).' },
       { name: 'Aircraft Database', url: 'https://bopaero-admin.compilotrc.workers.dev/aircraft/',
