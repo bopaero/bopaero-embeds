@@ -26,6 +26,7 @@ var HUB_GROUPS = [
  * /hub-admin, which only redirects back with ?admin after the Cloudflare login
  * (2026-11-14). That is tidiness, NOT security - this bundle is public. The lock is
  * the Worker's Cloudflare Access policy. */
+// Same order as the link bar on every admin sheet (Raymond 2026-11-29); the Founder's Circle Summary last (it lives on its own)
 var HUB_ADMIN = { title: 'Admin', links: [
   { name: 'Admin Home', url: 'https://bopaero-admin.compilotrc.workers.dev/',
     desc: 'Index of every editor and internal report.' },
@@ -33,14 +34,18 @@ var HUB_ADMIN = { title: 'Admin', links: [
     desc: 'Edit and publish the SF50 program costing.' },
   { name: 'SR22T Aircraft Costing Sheet', url: 'https://bopaero-admin.compilotrc.workers.dev/sr22t/',
     desc: 'Edit and publish the SR22T costing and bridge aircraft.' },
-  { name: 'Aircraft Costing Workbench', url: 'https://bopaero-admin.compilotrc.workers.dev/models/',
-    desc: 'Cost out any aircraft under our program model and compare it against another.' },
-  { name: 'Aircraft Comparison Editor', url: 'https://bopaero-admin.compilotrc.workers.dev/comparison/',
-    desc: 'Aircraft data behind the Pre-Owned vs. Shared Ownership Comparison.' },
-  { name: 'Founder’s Circle Summary', url: 'https://bopaero-admin.compilotrc.workers.dev/founders',
-    desc: 'Economic and marketing summary built from both costings.' },
   { name: 'Customer scenario', url: 'https://bopaero-admin.compilotrc.workers.dev/scenario',
-    desc: 'A customer\'s seats, budget and partners: every aircraft that fits, priced both ways, PDF to send.' }
+    desc: 'A customer\'s seats, budget and partners: every aircraft that fits, priced both ways, PDF to send.' },
+  { name: 'Pre-Owned vs. Shared Ownership Comparison', url: 'https://programs.bopaero.com/comparison.html',
+    desc: 'The standard prospect comparison (page and PDF).' },
+  { name: 'Aircraft Database', url: 'https://bopaero-admin.compilotrc.workers.dev/aircraft/',
+    desc: 'Add, research (AI) and edit the aircraft every sheet uses.' },
+  { name: 'Aircraft Comparison Editor', url: 'https://bopaero-admin.compilotrc.workers.dev/comparison/',
+    desc: 'Choose the aircraft and rules for the Pre-Owned vs. Shared Ownership Comparison, then publish.' },
+  { name: 'Aircraft Costing Workbench', url: 'https://bopaero-admin.compilotrc.workers.dev/models/',
+    desc: 'Internal mock-ups: cost out an aircraft under our program model and compare it against another.' },
+  { name: 'Founder’s Circle Summary', url: 'https://bopaero-admin.compilotrc.workers.dev/founders',
+    desc: 'Economic and marketing summary built from both costings.' }
 ] };
 var ADMIN_KEY = 'bopaero-internal-hub-admin';
 var ADMIN_SIGNIN = 'https://bopaero-admin.compilotrc.workers.dev/hub-admin';
