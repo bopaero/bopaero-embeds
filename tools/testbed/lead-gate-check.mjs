@@ -27,7 +27,7 @@ for (const view of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'phon
   is('program preselected from the page (SF50 G3)', await b.eval(`document.querySelector('${R} .bop-lead select').value`), 'sf50-g3');
 
   // inputs still usable while locked
-  await b.type('#ownership-years', '5');
+  is('no Years of Ownership box (removed 2026-11-30)', await b.eval(`!!document.querySelector('#ownership-years')`), false);
   await b.type('#hours-per-year', '150');
   await b.sleep(1900);   // calc_run settles after 1.5s
   const nEv = (name) => b.eval(`(window.__bopTelemetry.dump()||{events:[]}).events.filter(function(e){return e.t===${JSON.stringify(name)}}).length`);
@@ -65,6 +65,10 @@ for (const view of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'phon
   is('form removed', await b.eval(`!!document.querySelector('${R} .bop-lead')`), false);
   is('telemetry: gate_sent once, gate_blocked still once', [await nEv('gate_sent'), await nEv('gate_blocked')], [1, 1]);
   is('result computed', await b.eval(`/\\$[\\d,]+ \\/hr/.test(document.querySelector('#blended-cost-per-hour').innerText)`), true);
+  // Raymond 2026-11-30: per flight hour = Annual Program Fee ÷ hours + fuel & oil (pilot and Program Cost excluded)
+  is('result = fee ÷ 150 h + fuel & oil', await b.eval(`(function(){var n=function(s){return Number(document.querySelector(s).innerText.replace(/[^0-9.]/g,''))};
+    return n('#blended-cost-per-hour') === Math.round(n('#annual-program-fee') / 150 + n('#fuel-cost'));})()`), true);
+  is('label says cost per flight hour', await b.eval(`/Estimated Cost per Flight Hour/.test(document.querySelector('#blended-row').innerText)`), true);
   const sent = await (await fetch(BASE + '/mock/leads')).json();
   is('payload sent', (({ name, email, phone, company, program, tool, website }) => ({ name, email, phone, company, program, tool, website }))(sent[sent.length - 1]),
      { name: 'Jane Pilot', email: 'jane@example.com', phone: '513-450-2359', company: 'Acme Air', program: 'sf50-g3', tool: 'aircraft-calc', website: '' });

@@ -22,6 +22,8 @@ function initCalculator(root, spec) {
   function fuelCostPerHour(pricePerGal) {
     return Math.round(pricePerGal * spec.fuel.gph + spec.fuel.oilPerHour);
   }
+  /* Fuel & oil per flight hour now shown; the fallback until the live price arrives */
+  var fuelNow = spec.fuel.fallbackCostPerHour;
 
   /* ── programs ──────────────────────────────────────────────────────────
      An aircraft can offer several ownership programs (SF50: new G3 plus
@@ -264,7 +266,9 @@ function initCalculator(root, spec) {
   /* ── live fuel price ───────────────────────────────────────────────── */
   var lastFuelNote = null;   /* kept so a re-rendered footnote can get it back */
   function applyFuelPrice(pricePerGal, updated) {
-    fuelCostEl.innerText = '$' + money0(fuelCostPerHour(pricePerGal)) + HR;
+    fuelNow = fuelCostPerHour(pricePerGal);
+    fuelCostEl.innerText = '$' + money0(fuelNow) + HR;
+    if (hoursEl && hoursEl.value) calculate();   /* the per-hour result includes fuel */
     lastFuelNote =
       '***' + spec.fuel.label + ' $' + pricePerGal.toFixed(2) + '/gal (national avg, AirNav.com' +
       (updated ? ', updated ' + updated : '') + ') × ' + spec.fuel.gph + ' gph + oil.';
@@ -367,7 +371,7 @@ function initCalculator(root, spec) {
     if (sharesRow && !sharesRow.hidden) q('#shares-available').innerText = remaining() + ' of ' + spec.totalShares;
     renderUnits();
     renderPicker();
-    if (yearsEl && hoursEl && yearsEl.value && hoursEl.value) calculate();
+    if (hoursEl && hoursEl.value) calculate();
   }
 
   var pickerEl = q('#program-picker');
@@ -395,7 +399,6 @@ function initCalculator(root, spec) {
   }
 
   /* ── interaction ───────────────────────────────────────────────────── */
-  var yearsEl = q('#ownership-years');
   var hoursEl = q('#hours-per-year');
   var blendedEl = q('#blended-cost-per-hour');
   var blendedRow = q('#blended-row');
@@ -489,12 +492,8 @@ function initCalculator(root, spec) {
   }
   var trackTimer = null, lastTracked = null;
   function calculate() {
-    if (!yearsEl.value || !hoursEl.value) return noResult('');
-    var years = Number(yearsEl.value);
+    if (!hoursEl.value) return noResult('');
     var hoursPerYear = Number(hoursEl.value);
-    if (!Number.isInteger(years) || years < 1 || years > 20) {
-      return noResult('Enter Years of Ownership as a whole number from 1 to 20.');
-    }
     if (!Number.isFinite(hoursPerYear) || hoursPerYear < 1) {
       return noResult('Enter estimated flying hours per year greater than zero.');
     }
@@ -509,17 +508,17 @@ function initCalculator(root, spec) {
       blendedEl.innerText = '-';
       if (blendedRow) blendedRow.hidden = true;
     } else {
-      /* ASSUMPTION, flagged to Raymond 2026-09-15: buying N shares costs N x the
-         program cost and N x the annual fee. Linear, and consistent with the cap
-         warning that already told prospects they would need a second share. If the
-         real pricing is not linear this is the one place to change it. */
-      var total = (spec.programCost + spec.annualProgramFee * years) * shareCount();
-      blendedEl.innerText = (spec.approx ? '~' : '') + '$' + money0(total / (years * hoursPerYear)) + HR;
+      /* Raymond 2026-11-30: every per-hour cost = all fixed and operating costs incl.
+         fuel and oil; pilot excluded; capital (Program Cost) NOT spread into it - so
+         Years of Ownership no longer mattered and was removed. N shares pay N x the
+         annual fee (linear, flagged 2026-09-15); fuel is per hour flown. */
+      var perHour = spec.annualProgramFee * shareCount() / hoursPerYear + fuelNow;
+      blendedEl.innerText = (spec.approx ? '~' : '') + '$' + money0(perHour) + HR;
       if (blendedRow) blendedRow.hidden = false;
     }
     checkUsageCap(hoursPerYear);
     /* One calc_run per settled entry, not one per keystroke now that results are live */
-    var run = { aircraft: spec.id, years: years, hours: hoursPerYear, shares: shareCount(), overCap: !!cap };
+    var run = { aircraft: spec.id, hours: hoursPerYear, shares: shareCount(), overCap: !!cap };
     if (currentKey) run.program = currentKey;
     var runKey = JSON.stringify(run);
     clearTimeout(trackTimer);
@@ -536,9 +535,9 @@ function initCalculator(root, spec) {
   }
 
   function clearData() {
-    yearsEl.value = ''; hoursEl.value = '';
+    hoursEl.value = '';
     noResult('');
-    yearsEl.focus();
+    hoursEl.focus();
   }
 
   /* ── in-page jump CTA ──────────────────────────────────────────────────
@@ -573,7 +572,7 @@ function initCalculator(root, spec) {
         /* Land the caret in the first field: tapping the CTA is intent to use the
            calculator, not just to look at it. Deferred so focus does not fight the
            smooth scroll. */
-        setTimeout(function () { try { yearsEl.focus({ preventScroll: true }); } catch (e) {} }, 700);
+        setTimeout(function () { try { hoursEl.focus({ preventScroll: true }); } catch (e) {} }, 700);
       });
 
       /* Show only once the calculator is off screen AND the visitor has actually
@@ -640,7 +639,7 @@ function initCalculator(root, spec) {
     renderShareFigures();
     /* Only recompute if the visitor has already produced a result; otherwise a
        stale per-hour figure would appear from an empty form. */
-    if (yearsEl.value && hoursEl.value) calculate();
+    if (hoursEl.value) calculate();
   });
 
   /* ── lead gate ─────────────────────────────────────────────────────────
@@ -668,7 +667,7 @@ function initCalculator(root, spec) {
         track(info && info.returning ? 'gate_returning' : 'gate_sent', { aircraft: spec.id });
         root.classList.remove('lead-locked');
         panel.parentNode.removeChild(panel);
-        if (yearsEl.value && hoursEl.value) calculate();
+        if (hoursEl.value) calculate();
         try { out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
       }
     });
@@ -680,13 +679,13 @@ function initCalculator(root, spec) {
   var calcTimer = null;
   function scheduleCalculate() { clearTimeout(calcTimer); calcTimer = setTimeout(calculate, 200); }
 
-  [yearsEl, hoursEl].forEach(function (el) {
+  [hoursEl].forEach(function (el) {
     el.addEventListener('input', scheduleCalculate);
     el.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); calculate(); el.blur(); }
     });
     el.addEventListener('blur', function () {
-      if (yearsEl.value && hoursEl.value) calculate();
+      if (hoursEl.value) calculate();
     });
   });
 }

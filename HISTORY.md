@@ -6,6 +6,18 @@ carrying the stub updates within ~10 minutes. No pasting.
 
 ---
 
+## v2026-11-30.1 — calculator: cost per flight hour includes fuel & oil, no capital
+
+Raymond's rule (2026-11-30): every per-hour cost includes all fixed and operating
+costs incl. fuel and oil, excludes the pilot and does not spread the capital into it,
+with a note saying so. "Estimated Ownership Cost per Hour" ((Program Cost + fee ×
+years) ÷ total hours, no fuel) became **Estimated Cost per Flight Hour** = Annual
+Program Fee × shares ÷ hours + live fuel & oil. Years of Ownership no longer changed
+the answer, so the box was removed (Raymond's call); telemetry calc_run drops
+`years`. Fuel burn matched to the customer comparison: SF50 57 gph (was 59), SR22T
+18.5 (was 18); fallbacks $446 / $137. **** footnote rewritten (included / excluded).
+Rollback: revert this commit and rebuild.
+
 ## v2026-10-29.1 — telemetry counts visits that reach the enquiry form
 
 The first real report (6 weeks to 2026-10-29) could not show the step that produces

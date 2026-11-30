@@ -37,21 +37,7 @@
             <!-- Program choice; only shown when the aircraft offers more than one -->
             <div class="program-label" id="program-label">Ownership Program:</div>
             <div class="program-picker" id="program-picker" role="radiogroup" aria-labelledby="program-label" hidden></div>
-            <label for="ownership-years">                                                                                                                
-              Years of Ownership:                           
-              <input
-                type="number"                                                                                                                            
-                id="ownership-years"
-                name="ownership-years"                                                                                                                   
-                inputmode="numeric"                         
-                placeholder="e.g., 5 yrs."
-                min="1"                                                                                                                                  
-                max="20"
-                step="1"                                                                                                                                 
-                required                                    
-              />
-            </label>
-            <label for="share-count" style="margin-top:12px;">
+            <label for="share-count">
               Number of Shares:
               <select id="share-count" name="share-count"></select>
             </label>
@@ -117,9 +103,9 @@
               <span id="fuel-cost">-</span>
             </div>
 
-            <!-- Blended (ownership-only) -->
+            <!-- All-in per flight hour (Raymond 2026-11-30): fee ÷ hours + fuel & oil; pilot and Program Cost excluded -->
             <div class="output-item" id="blended-row">
-              <span>Estimated Ownership Cost per Hour:****</span>
+              <span>Estimated Cost per Flight Hour:****</span>
               <span id="blended-cost-per-hour">-</span>
             </div>
                                                                                                                                                          
