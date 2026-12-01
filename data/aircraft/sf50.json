@@ -9,9 +9,9 @@
   "fuel": {
     "label": "JET-A",
     "priceKey": "jet_a",
-    "gph": 57,
+    "gph": 70,
     "oilPerHour": 6.45,
-    "fallbackCostPerHour": 446
+    "fallbackCostPerHour": 546
   },
   "usage": {
     "model": "unlimited",

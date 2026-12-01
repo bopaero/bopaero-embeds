@@ -6,6 +6,12 @@ carrying the stub updates within ~10 minutes. No pasting.
 
 ---
 
+## v2026-11-30.2 — SF50 fuel burn 70 GPH (Cirrus published figure)
+
+Raymond 2026-11-30: SF50 G3 and the pre-owned G1 both use Cirrus's published
+economic average, 469 PPH / 70 GPH (cirrusaircraft.com/smartlift), instead of
+57 (G3, best-economy) vs 69 (G1). Calculator fuel/oil ≈ $546/hr at $7.71 Jet-A.
+
 ## v2026-11-30.1 — calculator: cost per flight hour includes fuel & oil, no capital
 
 Raymond's rule (2026-11-30): every per-hour cost includes all fixed and operating
