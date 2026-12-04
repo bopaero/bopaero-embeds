@@ -17,10 +17,10 @@
 "_note": "Live source of truth: the SR22T costing's bridge aircraft lease terms (leaseMonthly, leaseIncludedHours, leaseExtraHourRate, leaseHourlyRate), edited in the private costing editor at https://bopaero-admin.compilotrc.workers.dev/sr22t (Raymond 2026-10-07). The figures under `lease` are the FALLBACK shown first and if the costing can't load, kept current daily by tools/sync_costing.py. Edit rates in the editor, never here; the heading and wording are edited in the component."
 },
 "lease": {
-"leaseMonthly": 5208,
+"leaseMonthly": 5418,
 "leaseIncludedHours": 14,
-"leaseExtraHourRate": 372,
-"leaseHourlyRate": 410
+"leaseExtraHourRate": 387,
+"leaseHourlyRate": 425
 }
 }
 };
